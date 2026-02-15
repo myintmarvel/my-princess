@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Falling Hearts -->
+<div class="hearts"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="o8AiIMjArl0EfA4K5qBAkIioqwBIiHiASwpCt7.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+    <!-- Photos -->
+    <img src="img/IMG_1303.jpg" class="photo p1">
+    <img src="img/IMG_1306.jpg" class="photo p2">
+    <img src="img/IMG_1304.jpg" class="photo p3">
+    <img src="img/IMG_1308.jpg" class="photo p4">
+
+    <!-- Envelope -->
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+
+        <div class="letter">
+            <div class="popup-content">
+    <div class="letter-text">
+        <h2>My Valentine 💌</h2>
+
+        <p>
+        I wanted to give this to you yesterday but I couldn’t, and I’m really sorry for that, Nora. I kept thinking about it and about you, and I didn’t want another day to pass without telling you properly how much you mean to me.
+
+        </p>
+
+        <p>
+        You’ve become one of my favorite parts of every day. Even the smallest conversations with you stay in my head and somehow make everything feel lighter. I catch myself smiling at my phone like an idiot because of you. You make normal days feel softer and happier, and I don’t think you realize how much I look forward to talking to you. Being around you, even in the simplest way, just feels right to me.
+
+        </p>
+
+        <p>
+        And I need you to know this. You have no idea how I feel when you call yourself ugly or weird, because I see you in the complete opposite way. To me, you’re genuinely beautiful. The way you smile, the way you talk, the way you are. Everything about you feels warm and special. When you talk down on yourself, it honestly hurts my heart because you’re talking about someone I think is amazing. I wish you could see yourself through my eyes just for a second so you’d understand how adorable you really are to me.
+        </p>
+
+        <p>
+       I like you so much, Nora. You make me happy in a calm, real way, and I’m really glad you’re in my life. I hope this makes you smile the way you make me smile every day.
+        </p>
+
+        <p>
+        Nora, my feelings for you are real and deep. I don’t ever want to stop choosing you. So even though you’re already mine… I still want to ask again because you’re that special to me.
+        </p>
+    </div>
+</div>
+
+            <div class="buttons">
+                <button id="yesBtn" onclick="sayYes(event)">Yes 💖</button>
+                <button id="noBtn" onclick="moveNo(event)">No 🙈</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Romantic Popup -->
+<div id="lovePopup" class="popup">
+    <div class="popup-content">
+        <h2>YAYYY 😭💖</h2>
+        <p>You just made me the happiest person alive!</p>
+        <button onclick="closePopup()">Close 💕</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

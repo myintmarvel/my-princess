@@ -1,0 +1,224 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(-45deg, #ff9ec4, #ff69b4, #ffc0cb, #ff1493);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.photo .p1 {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+.photo .p2 {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 20px;
+}.photo .p3 {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 20px;
+}.photo .p4 {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 450px;
+    height: 320px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255,0,100,0.5);
+    cursor: pointer;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: pink;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transition: 1s;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    transform-origin: top;
+}
+
+.letter {
+    opacity: 0;
+    padding: 20px;
+    text-align: center;
+    transition: 1s;
+}
+
+.envelope.open .letter {
+    opacity: 1;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 15px;
+    position: relative;
+}
+
+button {
+    background: #ff1493;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff69b4;
+    transform: scale(1.1);
+}
+
+#noBtn {
+    position: absolute;
+}
+
+/* Photos */
+.photo {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.p1 { left: 5%; top: 10%; }
+.p2 { left: 5%; bottom: 10%; }
+.p3 { right: 5%; top: 10%; }
+.p4 { right: 5%; bottom: 10%; }
+
+/* Floating Photo Animation */
+.photo.love {
+    animation: float 2s ease-in-out infinite;
+    box-shadow: 0 0 30px #ff69b4;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+    100% {transform: translateY(0);}
+}
+
+/* Falling Hearts */
+.hearts span {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10%); opacity:1;}
+    100% {transform: translateY(110vh); opacity:0;}
+}
+
+/* Explosion Hearts */
+.explode {
+    position: absolute;
+    font-size: 25px;
+    animation: boom 1s ease-out forwards;
+}
+
+@keyframes boom {
+    0% {transform: scale(1); opacity:1;}
+    100% {transform: translateY(-100px) scale(2); opacity:0;}
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 105, 180, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.popup.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px #ff69b4;
+    animation: popupAnim 0.4s ease;
+}
+
+.popup-content h2 {
+    color: #ff1493;
+}
+
+@keyframes popupAnim {
+    0% {transform: scale(0.5);}
+    100% {transform: scale(1);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .photo { display:none; }
+    .envelope { width: 90%; }
+}
+.letter-text {
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.letter-text p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.popup-content {
+    width: 400px;
+}
